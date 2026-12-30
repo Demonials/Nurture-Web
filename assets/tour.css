@@ -1,0 +1,128 @@
+/* The tour remains a single gallery on small screens. Without JS the examples
+   follow the introduction as individual sections. */
+.journey{--depth:clamp(930px,113vw,2100px);--frame:min(53vw,810px);--deck:clamp(74px,12svh,110px);position:relative;isolation:isolate}
+.stage{position:relative;color:#fff;background:#04040c;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 42% 95% at 52% 50%,#31144b7d,transparent 90%),radial-gradient(ellipse at 0 90%,#1924517a,transparent 55%),radial-gradient(ellipse at 95% 27%,#40205553,transparent 55%);filter:hue-rotate(var(--hue));pointer-events:none}
+.sky:before,.sky:after{content:"";position:absolute;inset:0;pointer-events:none}
+.sky:before{background:radial-gradient(ellipse 17% 42% at 43% 90%,#fb579766,transparent),radial-gradient(ellipse 23% 75% at 61% 18%,#4464ef57,transparent),radial-gradient(ellipse 15% 58% at 53% 44%,#ae89ee54,transparent)}
+.sky:after{background:linear-gradient(#04040cd6,transparent 17%,transparent 85%,#04040cd6)}
+.sky canvas{width:100%;height:100%;mix-blend-mode:screen;position:absolute;inset:0}
+.orbit{display:grid;place-items:center;gap:2rem;padding:calc(var(--bar) + 30px) 0 50px}
+.scene{--rgb:177,168,255;--other:253,136,201;position:relative;isolation:isolate;border-radius:26px;color:#fff;border:1px solid #ffffff38;box-shadow:0 30px 74px #01011155,inset 0 1px 1px #ffffff10,inset 0 0 55px #8d94d512;width:min(92%,670px);background:linear-gradient(132deg,rgba(var(--rgb),.21),#10102b55 38%,#09071e99 63%,rgba(var(--other),.18));overflow:hidden}
+.scene.shade0{--rgb:76,197,255;--other:164,118,255}
+.scene.shade1{--rgb:66,242,199;--other:94,109,233}
+.scene.shade2{--rgb:255,153,110;--other:218,116,245}
+.scene.shade3{--rgb:166,155,255;--other:84,211,255}
+.scene.shade4{--rgb:255,133,183;--other:255,159,108}
+.scene:before,.scene:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.scene:before{background:linear-gradient(104deg,transparent 17%,#f5edff09 24%,transparent 40%),linear-gradient(310deg,rgba(var(--other),.08),transparent 60%);box-shadow:inset 0 0 0 4px #e7b6ff06}
+.scene:after{inset:0;z-index:3;border:1px solid transparent;background:linear-gradient(150deg,#fff9,#fff0 29%,#fff0 61%,rgba(var(--other),.54)) border-box;mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.welcome,.lesson,.poster{display:flex;flex-direction:column;position:relative;width:100%;height:100%;justify-content:center}
+.welcome{align-items:center;text-align:center;padding:38px 18px}
+.welcome .eyebrow{margin-bottom:clamp(17px,2.8svh,28px);font-size:clamp(.76rem,1vw,.95rem);letter-spacing:.19em;color:#ebe6ff;justify-content:center}
+.welcome h1{font-size:clamp(4.5rem,min(11.9vw,20svh),11.8rem);line-height:1.02;font-weight:520;letter-spacing:-.085em;padding-right:.07em;color:#fffcff;background:linear-gradient(120deg,#fff 22%,#f5f2ff 48%,#e1dbff 83%,#fce7ff);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 27px #d4a6ff30)}
+.welcome p{margin:clamp(14px,2.4svh,28px) auto 0;line-height:1.52;letter-spacing:-.025em;font-size:clamp(1rem,min(1.53vw,2.65svh),1.4rem);color:#e3def5}
+.welcome .actions{margin-top:clamp(22px,4.3svh,42px);justify-content:center;gap:13px}
+.welcome .button{color:#141025;background:#fff;min-height:48px;padding:12px 24px}
+.welcome .button.outline{color:#fff;border-color:#ffffff68;background:#15132862}
+.welcome .button.outline:hover{background:#21193a9c}
+.lesson{padding:clamp(22px,3.1vw,48px);background:linear-gradient(145deg,rgba(var(--rgb),.09),#11112468),#080717af;gap:clamp(10px,1.8svh,19px)}
+.lesson h2{font-size:clamp(1.9rem,min(3.4vw,5.5svh),3.5rem);letter-spacing:-.05em}
+.lesson p{font-size:clamp(1rem,1.22vw,1.18rem);min-height:3em;line-height:1.5;color:#e2e0f4}
+.lesson .sample{background:#070718a8;flex:0 0 auto}
+.lesson pre{padding:14px 18px;line-height:1.5;min-height:9.3em;font-size:1.05rem}
+.lessonbase{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:57px}
+.lessonbase a,.output{display:flex;gap:10px;align-items:center;color:#e5dfff;font-size:.92rem}
+.lessonbase a:hover{color:rgb(var(--rgb))}.output{gap:15px}.output span{color:#b9b5d3;font-size:.76rem}.output samp{line-height:1.22;color:rgb(var(--rgb));white-space:pre;font-size:1rem}
+.poster,.deckbar{display:none}
+.carousel .journey{height:calc(100svh + var(--range,360svh))}
+.carousel .stage{height:100svh;position:sticky;top:0}
+.carousel .orbit{position:absolute;inset:var(--bar) 0 var(--deck);padding:0;gap:0;perspective:var(--depth);transform-style:preserve-3d;touch-action:pan-y pinch-zoom}
+.carousel .scene{position:absolute;width:var(--frame);height:min(92%,clamp(422px,63svh,610px));overflow:hidden;will-change:transform,opacity;backface-visibility:hidden}
+.carousel .scene .welcome,.carousel .scene .lesson{opacity:var(--focus,0)}
+.carousel .scene .welcome{background:radial-gradient(ellipse 75% 80% at center,#0d092995 1%,#0f092546 54%,#0d09290e)}
+.carousel .scene.opening{background:linear-gradient(131deg,#d7d3ff1f,#140c282b 27%,#140b2338 70%,#cfb2ff21);box-shadow:inset 0 1px 2px #ffffff46,inset 0 0 65px #f7c2ff0a,0 23px 140px #07051664;backdrop-filter:blur(2px)}
+.carousel .scene.away{cursor:grab;user-select:none}
+.carousel .scene.away:hover{border-color:#fff9}
+.carousel .scene.away>*{pointer-events:none}
+.carousel .poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;isolation:isolate;pointer-events:none;opacity:calc(1 - var(--focus,0));background:radial-gradient(ellipse at 60% 25%,rgba(var(--rgb),.38),transparent 66%),linear-gradient(143deg,rgba(var(--rgb),.28),#0809216b 57%,rgba(var(--other),.41)),#0d0c22b0}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen}
+.poster span{font-size:clamp(2.6rem,5.1vw,6.7rem);font-weight:480;letter-spacing:-.065em;text-shadow:0 5px 40px #090218e3,0 3px 18px #0b092676;z-index:1;transform:translateX(var(--offset,0))}
+.carousel .deckbar{display:flex;align-items:center;justify-content:center;position:absolute;left:5%;bottom:0;height:var(--deck);width:90%;z-index:4}
+.deckbar .scrollhint{position:absolute;left:0;bottom:auto;font-size:.76rem;color:#cec9e7;padding:9px 0;gap:11px;letter-spacing:.12em}
+.deckbar .scrollhint .mouse{border-color:#e7e1f88c}
+.deckbar .scrollhint .mouse:before{background:#f9f7ff}
+.deckbar .scrollhint:hover,.skip-tour:hover{color:white}
+.deckbar .selector{display:flex;align-items:center;gap:clamp(15px,2.3vw,42px)}
+.deckbar .selector button{position:relative;color:#c7c4dc;font-size:.94rem;padding:11px 0;font-weight:450;letter-spacing:-.015em}
+.deckbar .selector button:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:2px;background:#fff;border-radius:8px;transform:scaleX(0);transition:transform .26s}
+.deckbar .selector button[aria-selected=true],.selector button:hover{color:#fff}
+.deckbar .selector button[aria-selected=true]:after{transform:scaleX(1);box-shadow:0 0 12px #e4a2ff8c}
+.skip-tour{position:absolute;right:67px;color:#cdc9df;font-size:.95rem;padding:8px}
+.home #motion{bottom:calc(clamp(74px,12svh,110px) / 2 - 20px);right:5%;width:40px;height:40px;color:#fff;background:#201d3440;border:1px solid #ffffff4d}
+.home #motion:hover{background:#ffffff21}.home .top.shade:not(.open):has(~ main .stage.onstage){background:transparent;backdrop-filter:none;border-color:transparent}
+html[data-theme=light] .home .top:not(.open):has(~ main .stage.onstage){color:#fff;--muted:#c4c3de;--ink:#fff;--accent:#dcc4ff;--line:#ffffff55}
+.carousel .journey #examples{position:absolute;top:var(--step);scroll-margin-top:calc(-1 * var(--bar) - 20px)}
+.dragging .orbit,.dragging .orbit *{cursor:grabbing!important;user-select:none!important}
+@media(max-height:780px){
+ .carousel .scene{height:min(92%,440px)}
+ .lesson{padding:20px 32px;gap:10px}.lesson h2{font-size:2.05rem}
+ .lesson pre{min-height:8.8em;line-height:1.43;padding:11px 17px;font-size:1rem}.lesson .filename{padding:6px 16px}
+ .lessonbase{min-height:52px}.welcome .button{padding:10px 22px}
+}
+@media(max-width:1050px){
+ .journey{--frame:60vw}.deckbar .scrollhint span+span{display:none}.skip-tour{display:none}
+ .deckbar .selector{gap:24px}
+ .welcome .eyebrow{font-size:.76rem;letter-spacing:.115em}.lesson{padding:24px}
+ .lessonbase a span{font-size:.88rem}
+}
+@media(max-width:790px){
+ .journey{--frame:71vw;--deck:80px}
+ .deckbar .selector{gap:18px}.deckbar .selector button{font-size:.88rem}
+ .home #motion{bottom:20px}.lesson{padding:22px}.lessonbase a{gap:6px}.lessonbase a svg{display:none}
+ .welcome .actions .button{padding:10px 18px}.welcome .eyebrow{letter-spacing:.1em}
+}
+@media(max-width:600px){
+ .journey{--frame:84vw;--deck:104px}
+ .carousel .scene{height:min(91%,465px);border-radius:22px}
+ .wide{display:none}.welcome{padding:22px 16px}.welcome h1{font-size:19vw}
+ .welcome .eyebrow{max-width:27ch;line-height:1.65;font-size:.76rem;letter-spacing:.12em}
+ .welcome p{max-width:27ch;font-size:1rem;text-wrap:balance}
+ .welcome .actions{width:100%;gap:10px}.welcome .actions .button{padding:10px 13px;min-height:45px;gap:7px;font-size:.9rem}
+ .deckbar .selector{max-width:100%;justify-content:space-between;gap:0;width:100%;align-self:flex-start}
+ .deckbar .selector button{font-size:.82rem;padding:10px 0 12px}
+ .deckbar .scrollhint{inset:auto auto 10px 0;font-size:.75rem}.deckbar .scrollhint span+span{display:block}
+ .deckbar .scrollhint .mouse{width:15px;height:22px}.home #motion{bottom:11px;width:38px;height:38px}
+ .lesson{padding:20px 17px;gap:13px}.lesson h2{font-size:1.8rem}.lesson p{min-height:0;font-size:1rem;line-height:1.48}
+ .lesson .filename{padding:7px 11px}.lesson pre{min-height:9.2em;font-size:.96rem;padding:12px 10px;line-height:1.47}
+ .lesson pre code{white-space:pre-wrap;overflow-wrap:anywhere}.lessonbase{flex-direction:column;align-items:start;gap:12px;min-height:0}
+ .lessonbase a{font-size:.9rem}.lessonbase a svg{display:block;width:16px}.output samp{font-size:.93rem}
+ .output{gap:12px}.poster span{font-size:2.9rem}
+}
+@media(max-width:390px){.welcome .actions .button{padding:10px 12px}.welcome .actions svg{display:none}.deckbar .selector button{font-size:.77rem}}
+@media(max-width:350px){.deckbar .selector button{font-size:.75rem;letter-spacing:-.045em}.carousel .deckbar{left:2.5%;width:95%}.lesson h2{font-size:1.58rem}.welcome .actions{gap:6px}}
+@media(max-height:590px){
+ .journey{--deck:66px}.home #motion{bottom:13px}
+ .lesson{gap:5px;padding:14px 18px}.lesson h2{font-size:1.65rem}.lesson p{font-size:1rem;line-height:1.35;min-height:auto}
+ .lesson .filename{padding-block:3px}.lesson pre{padding-block:8px;line-height:1.36;min-height:7.9em;font-size:.92rem}
+ .lessonbase{min-height:42px}.lessonbase .output{line-height:1.1}.lessonbase .output samp{font-size:.89rem}
+ .welcome h1{font-size:min(13vw,5.8rem)}.welcome .eyebrow{margin-bottom:10px}
+ .welcome .actions{margin-top:14px}.welcome p{margin-top:12px}
+}
+@media(max-height:650px) and (max-width:600px){
+ .journey{--deck:76px}.home #motion{width:31px;height:31px;bottom:3px}
+ .deckbar .scrollhint{bottom:0}.deckbar .selector button{padding:6px 0 9px}
+ .lesson{padding:13px 14px;gap:9px}.lesson h2{font-size:1.62rem}.lesson p{font-size:.97rem;line-height:1.4}
+ .lessonbase{gap:6px}.lesson pre{min-height:7.9em;padding-block:8px;font-size:.93rem}.lesson .filename{padding-block:4px}
+ .welcome h1{font-size:18vw}
+}
+.carousel.inline .journey{height:auto}.carousel.inline .stage{position:relative;height:max(100svh,520px)}
+.carousel.inline .scene{max-height:100%}.carousel .lesson{overflow:auto;overscroll-behavior:auto}
+@media(max-width:600px){.carousel.inline .stage{height:max(100svh,590px)}}
+@media(prefers-reduced-motion:reduce){.carousel .scene{backdrop-filter:none}}
+.sky canvas:first-child{opacity:.92}.scene.away .poster{filter:saturate(1.24)}
+@media(max-width:600px){.carousel .scene.opening{backdrop-filter:blur(1px)}.poster span{opacity:0}}
+@media(max-width:350px){.deckbar .selector{column-gap:12px;overflow:auto;scrollbar-width:none}}
+.carousel .lesson{justify-content:safe center}
+.carousel .scene.away .lesson{overflow:hidden}
+@media(max-height:560px) and (min-width:601px){.lesson p{font-size:.96rem}.lesson h2{font-size:1.52rem}.lessonbase a span{font-size:.86rem}}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nurture-lang.vercel.app/sitemap.xml

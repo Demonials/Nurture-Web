@@ -1,0 +1,20 @@
+# Nurture
+
+> A beginner-friendly programming language and desktop IDE created by Udit Singh Dhakrey (GiYu) at Demonials.
+
+## Website
+
+- [Home](https://nurture-lang.vercel.app/): Learn to code with Nurture, a beginner-friendly programming language by Udit Singh Dhakrey at Demonials. Try examples, explore commands and install the desktop IDE.
+- [Language guide](https://nurture-lang.vercel.app/docs): Learn to write .usd programs with variables, conditions, loops, functions and modules. Copy a working example into the Nurture editor and press F5.
+- [Command reference](https://nurture-lang.vercel.app/commands): Search all 59 registry entries by name, module or description. Open a command to see its syntax and an example.
+- [Install Nurture](https://nurture-lang.vercel.app/install): Run Nurture on Windows, macOS or Linux with Python 3.10 or newer. The desktop editor uses Tkinter.
+- [Roadmap](https://nurture-lang.vercel.app/roadmap): Explore what works today and what Udit is considering for the editor and language.
+- [About Nurture](https://nurture-lang.vercel.app/about): Meet Udit Singh Dhakrey, the developer behind Nurture and the founder of Demonials.
+- [Contact](https://nurture-lang.vercel.app/contact): Ask a question, report an issue or suggest a change to Nurture.
+- [Privacy policy](https://nurture-lang.vercel.app/privacy): Learn how the website handles preferences, example input, hosting requests and information you send to the project.
+- [Terms and conditions](https://nurture-lang.vercel.app/terms): Read the terms for using the Nurture website, code examples and linked resources.
+- [Copyright and licences](https://nurture-lang.vercel.app/copyright): Find the MIT licence notices for the Nurture language and website, project credits and information about reusing code.
+
+## Source
+
+- [Nurture on GitHub](https://github.com/Demonials/Nurture)
