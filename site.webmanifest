@@ -1,1 +1,1 @@
-{"name": "Nurture", "short_name": "Nurture", "start_url": "/", "display": "browser", "background_color": "#050511", "theme_color": "#050511", "icons": [{"src": "/assets/touch.png", "sizes": "180x180", "type": "image/png"}, {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+{"name": "Nurture", "short_name": "Nurture", "start_url": "/", "display": "browser", "background_color": "#050a12", "theme_color": "#050a12", "icons": [{"src": "/assets/touch.png", "sizes": "180x180", "type": "image/png"}, {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}

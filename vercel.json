@@ -47,6 +47,11 @@
       "source": "/download",
       "destination": "/install",
       "permanent": true
+    },
+    {
+      "source": "/assets/nurture-share.jpg",
+      "destination": "/assets/nurture-summit.jpg",
+      "permanent": true
     }
   ]
 }
