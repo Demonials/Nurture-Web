@@ -1,107 +1,73 @@
 'use strict';
-// Read actual chapter offsets so resizing, keyboard navigation and deep links
-// all use the same camera path, without intercepting browser scroll events.
+
+// The browser handles parallax. JS only updates navigation at chapter boundaries.
 (() => {
- const layers = Object.fromEntries(all('.landscape > div').map(el=>[el.className,el]));
- const pages = all('.ascent,.chapter'), welcome=pages[0];
- const next = $('#advance'), pause = $('#motion'), controls = $('.controls');
- const signature = $('.signature'), discover = $('.discover');
- const reduce = matchMedia('(prefers-reduced-motion: reduce)');
- const portrait = matchMedia('(max-width:740px), (max-aspect-ratio:4/5)');
- const names = ['Back to top','The language','Try an example','The editor','Command reference','About Nurture','Code examples'];
- const clamp = t=>Math.min(1,Math.max(0,t));
- function ramp(t,a,b) {
-   const v=clamp((t-a)/(b-a));
-   return v*v*(3-2*v);
- }
- function show(el,opacity,transform='') {
-   if(opacity<.002 && el.style.visibility==='hidden')return;
-   el.style.opacity=opacity.toFixed(4);
-   el.style.visibility=opacity<.002?'hidden':'visible';
-   if (opacity>.001) el.style.transform=transform;
- }
- const move=(x,y,k=1)=>'translate3d('+x+'%,'+y+'%,0) scale('+k+')';
- const paused=()=>reduce.matches || root.hasAttribute('data-paused');
- let points, height, frame, camera, last, target=0;
- function layout(){
-   points=pages.map(s=>s.offsetTop);
-   height=$('.intro').offsetHeight;
-   camera=scrollY;
-   update();
- }
- function paint(y){
-   const [ ,start, ,sea,second,grove,night] = points;
-   const h=height, phone=portrait.matches, still=paused();
-   const t=clamp(y/start);
-   const opening=still?0:ramp(t,.16,.88);
-   const sky=still?ramp(t,.26,.68):ramp(t,.025,.28);
-   const clouds=ramp(y,sea-.89*h,sea-.13*h);
-   const forest=ramp(y,grove-.92*h,grove-.17*h);
-   const dark=ramp(y,night-.86*h,night-.1*h);
-   const across=still?0:ramp(y,sea-.05*h,second+.12*h);
-   const high=ramp(y,0,sea),land=1-clouds;
-   const textFade=still?1:1-ramp(t,.22,.58);
-   const reveal=still?0:ramp(t,.025,.28)*(1-ramp(t,.5,.94));
-   const pos='translate(-70%, -22%) translate('+(-17*opening)+'vw,'+(-6*opening)+'vh) scale('+(1-.62*opening)+')';
-   const day=sky>.57 && clouds<.42;
-   const page=Math.max(points.findIndex(v=>v>y+h*.36),0);
-   const body=document.body.classList;
-   body.toggle('day',day);
-   body.toggle('reading',dark>.7);
-   controls.classList.toggle('end',!page);
-   if(next.hash!=='#'+pages[page].id){
-     next.href='#'+pages[page].id;
-     next.setAttribute('aria-label',names[page]);
-     next.title=names[page];
-   }
-   show(layers.night,1-sky,'translate(-70%, -22%)');
-   show(layers.sky,sky*land,still?'':move(0,10-19*high,1.15-.15*high));
-   show(layers.rays,reveal,move(17*opening-6,0));
-   show(layers.summit,reveal,pos);
-   const fog=ramp(t,.085,.58), mist=ramp(t,.25,.8);
-   show(layers.haze,still?0:fog*land*.94*(1-ramp(t,.78,1)),move(-5+9*high,30-44*fog-6*high,1.06));
-   show(layers.mist,still?0:mist*land*.74*(1-ramp(high,.4,.92)),move(6-12*high,34-36*mist-15*high,1.1));
-   show(layers.ocean,clouds*(1-forest),still?'':move((phone ? -8 : -38)*across,phone ? 2+across : -3*across,1.03+(phone ? .22 : 1.34)*across));
-   show(layers.passing,still?0:Math.sin(clouds*Math.PI)*.88,move(0,45-104*clouds,1.08)+' rotate(180deg)');
-   show(layers.trees,forest*(1-dark),still?'':move(0,0,1.16-.15*ramp(y,grove-h,night)));
-   show(layers.nightfall,dark);
-   show(signature,textFade,still?'':move(-64*opening,0,1+.85*opening));
-   signature.style.color=day?'#211f20':'';
-   show(discover,still?1:1-ramp(t,0,.18));
- }
- function tick(now) {
-   frame=0;
-   const amount=1-Math.exp(-clamp((now-last)/80)*80/68);
-   last=now;
-   camera+=(target-camera)*amount;
-   if(Math.abs(target-camera)<.45 || paused() || Math.abs(target-camera)>height) camera=target;
-   paint(camera);
-   if(camera!==target) frame=requestAnimationFrame(tick);
- }
- function update(){
-   target=Math.max(0,scrollY);
-   if(!frame){last=performance.now()-14;frame=requestAnimationFrame(tick)}
- }
- function setMotion(){
-   const label=paused()?'Enable motion':'Pause motion';
-   pause.setAttribute('aria-label',label);
-   pause.title=label;
-   layout();
- }
- pause.addEventListener('click',()=>{
-   const fraction=Math.min(1,scrollY/welcome.offsetHeight);
-   const distance=scrollY-fraction*welcome.offsetHeight;
-   root.toggleAttribute('data-paused');
-   try{localStorage.setItem('nurture-motion',paused()?'off':'on')}catch{}
-   scrollTo({top:distance+fraction*welcome.offsetHeight,behavior:'instant'});
-   setMotion();
- });
- document.body.classList.add('cinematic');
- setMotion();
- paint(scrollY);
- addEventListener('scroll',update,{passive:true});
- addEventListener('resize',layout);
- addEventListener('pageshow',layout);
- reduce.addEventListener('change',setMotion);
- new ResizeObserver(layout).observe($('#main'));
+  const pages = all('.ascent, .chapter');
+  const labels = [
+    'Back to top', 'The language', 'Try an example', 'The editor',
+    'Command reference', 'About Nurture', 'Code examples'
+  ];
+  const next = $('#advance');
+  const motion = $('#motion');
+  const controls = $('.controls');
+  const intro = $('.intro');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const timelines = CSS.supports('animation-range: entry 0% entry 100%') &&
+                    CSS.supports('animation-timeline: view()');
+  let points, height, lead, active = -1, light, reading;
+
+  function update() {
+    const y = Math.max(0, window.scrollY);
+    const upcoming = Math.max(0, points.findIndex(top => top > y + height * .36));
+    if (upcoming !== active) {
+      active = upcoming;
+      next.href = '#' + pages[active].id;
+      next.title = labels[active];
+      next.setAttribute('aria-label', labels[active]);
+      controls.classList.toggle('end', active === 0);
+    }
+    const at = y + lead;
+    const day = at >= points[1] && at < points[3];
+    const end = y + height * .08 >= points[6];
+    if (light !== day) {
+      light = day;
+      document.body.classList.toggle('day', light);
+    }
+    if (reading !== end) {
+      reading = end;
+      document.body.classList.toggle('reading', reading);
+    }
+  }
+  function measure() {
+    height = intro.offsetHeight;
+    const moving = timelines && !reduce.matches && !root.hasAttribute('data-paused');
+    lead = height * (moving ? .55 : .08);
+    points = pages.map(el => el.getBoundingClientRect().top + window.scrollY);
+    update();
+  }
+  function sync() {
+    const label = root.hasAttribute('data-paused') ? 'Enable motion' : 'Pause motion';
+    motion.title = label;
+    motion.setAttribute('aria-label', label);
+    measure();
+  }
+  motion.addEventListener('click', () => {
+    const old = points[1];
+    const y = window.scrollY;
+    const paused = root.toggleAttribute('data-paused');
+    try { localStorage.setItem('nurture-motion', paused ? 'off' : 'on'); } catch {}
+    sync();
+    // Preserve the reader's place when the introductory scroll distance changes.
+    const top = y >= old ? y + points[1] - old : y * points[1] / old;
+    window.scrollTo({top, behavior:'instant'});
+    update();
+  });
+  sync();
+  document.body.classList.add('cinematic');
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('pageshow', measure);
+  addEventListener('resize', measure);
+  reduce.addEventListener('change', sync);
+  const observer = new ResizeObserver(measure);
+  pages.forEach(page => observer.observe(page));
 })();

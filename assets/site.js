@@ -9,7 +9,14 @@ function toggleMenu(open){
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.top.open')){toggleMenu(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.top')||e.target.closest('nav a'))toggleMenu(false)});
-function updateNav(){ $('.top').classList.toggle('shade',scrollY>24); }
+const header = $('.top');
+let shaded;
+function updateNav(){
+ const scrolled = scrollY > 24;
+ if (shaded === scrolled) return;
+ shaded = scrolled;
+ header.classList.toggle('shade',scrolled);
+}
 addEventListener('scroll',updateNav,{passive:true});updateNav();
 $('#theme').value=root.dataset.theme||'night';
 $('#theme').onchange=e=>{

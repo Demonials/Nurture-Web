@@ -1,53 +1,54 @@
 html:has(.home){scroll-padding-top:0}
-.home{--paper:#fff9ef}
-.home .top:not(.open){color:var(--paper);background:transparent;border:0;backdrop-filter:none;text-shadow:0 1px 10px #0006;transition:background .45s,color .32s}
-.home .top:not(.open) .bar{height:clamp(86px,16svh,155px);transition:height .45s}
-.home .shade:not(.open) .bar{height:var(--bar)}
-.home .top.shade:not(.open){background:linear-gradient(#030912cf,transparent)}
-.home.day .top:not(.open){color:#1a1a1b;background:linear-gradient(#eee5d9ef,transparent);text-shadow:none}
+.home{--paper:#fff9ef;--gutter:clamp(32px,8vw,186px)}
+.home .top:not(.open){color:var(--paper);background:linear-gradient(#040b17a6,transparent);border:0;text-shadow:0 1px 6px #010c1e66;transition:none}
+.home .top:not(.open) .bar{height:clamp(80px,13svh,123px)}
+.home .top.shade:not(.open){background:linear-gradient(#040e1cfa,#040e1cd1 53%,transparent)}
+.home.day .top:not(.open){color:#1a1a1b;background:linear-gradient(#f8ecdcef,#f8ecdcce 55%,transparent);text-shadow:none}
 .home.day .top:not(.open) .go i,.light .go i{background:#2c2b2a;color:#fff7ec}
-.home .word,.home .bar nav a{font-weight:430}
-.home .bar nav a:not(:hover){opacity:.84}
-.home .bar [aria-current]{font-weight:550}
-.home.reading .top:not(.open){background:var(--wash);color:var(--ink);backdrop-filter:blur(15px);text-shadow:none}
+.home .word,.home .bar nav a{font-weight:490}
+.home .bar,.home .bar nav,.home .go{font-size:clamp(.74rem,.88vw,.99rem)}
+.home .bar nav a:not(:hover){opacity:.93}
+.home .bar [aria-current]{font-weight:570}
+.home.reading .top:not(.open),.home .top.open{background:var(--bg);color:var(--ink);text-shadow:none}
 .home .top:not(.open) .right i{filter:none}
-.home .top.open{background:var(--bg)}
 .home .top.open .bar{height:var(--bar)}
 .home .controls :is(a,button):focus-visible,.home .top a:focus-visible{outline-color:currentColor}
-
-/* Camera layers. The summit silhouette follows the photographed ridgeline. */
-.landscape{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#070e18;isolation:isolate}
-.cinematic .landscape{display:block}
-.landscape>div{position:absolute;inset:0;opacity:0;background-position:center;background-size:cover;background-repeat:no-repeat}
-.landscape .night{opacity:1;background:#030811}
-.night:after,.summit>div,.dusk{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#01030acc,transparent 67%),url(summit.webp) 70% 22% / cover}
-.night:after{background:radial-gradient(ellipse at 68% 30%,#09132100 17%,#00010a3d 55%,#00041082),linear-gradient(transparent 33%,#01081635 57%,#08203e14)}
-.landscape .night,.landscape .summit{bottom:auto;right:auto;width:max(101vw,179.6lvh);aspect-ratio:1672/941;left:70%;top:21.85%;transform:translate(-70%,-22%);transform-origin:70% 22%;filter:saturate(.72)}
-.summit>div{clip-path:url(#edge);filter:grayscale(1) sepia(.25) brightness(1.44)}
-.landscape .summit{mask-image:radial-gradient(ellipse 40% 59% at 69% 16%,black 36%,transparent 97%)}
-.landscape .sky{background-image:linear-gradient(#64584c55,transparent 50%,#ffeddb66),url(clouds.webp);inset:-11% -3%}
-.landscape .rays{background:repeating-linear-gradient(90deg,#fff9ee24 0,transparent 1px 63px,#fff9ee30 65px,transparent 67px 114px);mask-image:radial-gradient(ellipse 40% 62% at 60% 0,black,transparent);inset:0 -10% 0}
-.landscape :is(.haze,.mist,.passing){background-image:url(clouds.webp);mask:url(mist.webp) center / 100% 100% no-repeat;inset:-8% -7% -28%;transform-origin:55% 64%}
-.landscape .mist{background-position:65% 75%}
-.landscape .ocean{background-image:url(sail.webp);background-position:70% 60%;inset:-3%;transform-origin:70% 62%}
-.landscape .passing{inset:-12% -7% -10%;background-image:linear-gradient(#5f676b44,#4949478c),url(clouds.webp)}
-.landscape .trees{background-image:linear-gradient(95deg,#081a21aa 15%,#13252a88 67%,#52503528),url(forest.webp);background-position:48% 45%}
-.landscape .nightfall{background:var(--bg)}
-.ascent,.chapter,.pipeline,footer{position:relative}
-.ascent{color:var(--paper);background:linear-gradient(90deg,#03091577,transparent),url(summit.webp) 70% 25% / cover}
-.cinematic .ascent{height:151svh;background:none}
-.intro{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
-.signature{margin-left:var(--gutter);display:flex;align-items:center;gap:.38em;font-size:clamp(42px,6.45vw,155px);line-height:1;text-shadow:0 2px 32px #0106136b;transform-origin:left center}
-.signature img{width:1.02em;height:1.02em;filter:drop-shadow(0 1px 12px #06101c44)}
+.home main{isolation:isolate}
+.scene,.chapter,.pipeline,footer{position:relative}
+.ascent{color:var(--paper)}
+.intro{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.signature{margin-top:-6svh;margin-left:var(--gutter);display:flex;align-items:center;gap:.38em;font-size:clamp(44px,5.93vw,150px);line-height:1;text-shadow:0 2px 16px #01061355}
+.signature img{width:1.04em;height:1.04em}
 .signature>div{padding-left:.42em;border-left:1px solid #fff9ee80}
-.signature h1{font-size:1em;font-weight:235;text-transform:uppercase;line-height:.91;letter-spacing:.255em;margin-left:-.07em}
-.signature p{font-size:clamp(11px,1vw,21px);margin-top:1.34em;letter-spacing:.16em;font-weight:340;color:inherit;line-height:1.4}
-.home.day .signature img{filter:brightness(.18)}
-.home.day .signature>div{border-color:#211f2088}
-.discover,.controls{position:absolute;bottom:max(6svh,24px);display:flex;gap:16px;align-items:center;height:46px}
-.discover{left:var(--gutter);font-size:clamp(.64rem,.75vw,.9rem);letter-spacing:.125em}
+.signature h1{font-size:1em;font-weight:295;text-transform:uppercase;line-height:.93;letter-spacing:.218em;margin-left:-.07em}
+.signature p{font-size:clamp(13px,1.1vw,22px);margin-top:1.22em;letter-spacing:.12em;font-weight:420;color:inherit;line-height:1.4}
+
+/* Each track exists only around its own chapters. Its sticky view clips
+   the artwork to a single viewport, including when browser chrome resizes. */
+.track{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:paint}
+.view img,.peak,.lodge,.view:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view:after{content:""}
+.ascent .view{background:#081e34}
+.peak img{object-position:74% 23%}
+.lodge{top:auto;height:clamp(35%,25vw,45%)}
+.lodge img{object-position:73% bottom}
+.ascent .view:after{background:linear-gradient(90deg,#0208176e,transparent 72%),linear-gradient(transparent 78%,#0107169c)}
+.sky .view{background:#ede1d1}
+.sky .view:after{content:none}
+.sea .view{background:#0e1e27}
+.tide{object-position:72% 62%}
+.sea .view:after{background:linear-gradient(90deg,#010a19d1,#03122399 39%,transparent 67%)}
+.sea .ketch{inset:57% auto auto 73%;width:min(68vw,106svh);height:auto;transform:translate(-27%,-55%);transform-origin:27% 55%}
+.sea .tide{width:100%;height:100%}
+.woods .view{background:#0e241e}
+.woods .view:after{background:linear-gradient(95deg,#04141bb5 15%,#0e1e24a6 67%,#26302350)}
+.home .controls{display:none}
+.home.cinematic .controls{display:flex}
+.discover,.controls{position:absolute;bottom:max(5svh,24px);display:flex;gap:16px;align-items:center;height:46px}
+.discover{left:var(--gutter);font-size:clamp(.72rem,.84vw,.96rem);letter-spacing:.125em}
 .discover b{width:clamp(32px,4.1vw,78px);height:1px;background:#fff5;position:relative;overflow:hidden}
-.discover b:after{content:"";position:absolute;inset:0;background:currentColor;animation:trace 3s cubic-bezier(.5,0,.25,1) infinite}
+.discover b:after{content:"";position:absolute;inset:0;background:currentColor;animation:trace 2.4s cubic-bezier(.5,0,.25,1) 2}
 @keyframes trace{from{transform:translateX(-101%)}65%,to{transform:translateX(101%)}}
 .controls{position:fixed;right:var(--gutter);z-index:10;color:var(--paper);gap:9px;transition:opacity .3s}
 .controls a,.controls button{width:45px;height:45px;border:1px solid #fff5;border-radius:50%;display:grid;place-items:center;background:#04122320}
@@ -56,16 +57,17 @@ html:has(.home){scroll-padding-top:0}
 #advance svg{transform:rotate(90deg);width:19px;transition:transform .45s}
 .controls.end #advance svg{transform:rotate(-90deg)}
 .day .controls{color:#1c2024}
-.day .controls a{border-color:#18171566;background:#fff2}
+.day .controls a{border-color:#18171566;background:#fff3}
+.home:not(.day,.reading) .controls a{background:#07142673}
 .reading .controls{color:var(--ink);background:var(--wash);border-radius:38px;right:2vw;bottom:2vh}
 .reading .controls button{display:none}
 .reading .controls a{border-color:var(--line)}
 .chapter{min-height:100svh;padding:19svh max(13vw,var(--gutter)) 15svh;display:flex;flex-direction:column;justify-content:center;gap:8svh;color:var(--paper);--accent:#ffe4ba}
-.chapter h2{font-size:clamp(2.5rem,4.2vw,6.5rem);font-weight:240;letter-spacing:.016em;line-height:1.16;text-transform:uppercase;text-wrap:balance}
-.chapter p{color:inherit;font-size:clamp(1rem,1.25vw,1.65rem);font-weight:350;line-height:1.6}
+.chapter h2{font-size:clamp(2.5rem,4.2vw,6.5rem);font-weight:315;letter-spacing:.016em;line-height:1.16;text-transform:uppercase;text-wrap:balance}
+.chapter p{color:inherit;font-size:clamp(1rem,1.25vw,1.65rem);font-weight:410;line-height:1.6}
 .chapter .go{margin-top:2.2em}
-.light{background:#ede1d1 url(clouds.webp) center / cover;color:#222124;--accent:#32261d;--line:#18171642}
-.cinematic .chapter{background:none}
+.light{color:#222124;--accent:#32261d;--line:#18171642}
+
 #language h2{margin-left:37%}
 .copyblock{width:min(32vw,570px);margin-left:6%}
 #try{padding-top:11svh;padding-bottom:24svh}
@@ -85,19 +87,16 @@ html:has(.home){scroll-padding-top:0}
 #demo button{color:#fff6e9;background:#27282a;padding-inline:22px}
 #demo button:hover{background:#484642}
 #demo output{font-weight:530;min-height:1.6em;margin-top:14px}
-#editor,#reference{background:linear-gradient(90deg,#060e16b3,transparent),url(sail.webp) 70% 60% / cover}
-.cinematic #editor{background:linear-gradient(90deg,#030b15aa,transparent 68%)}
-.cinematic #reference{background:linear-gradient(-90deg,#030b15bb,#030b157a 43%,transparent 67%)}
-#reference .text{margin-left:auto}
-.text{width:46%;text-shadow:0 2px 26px #02081166}
+
+.text{width:53%;text-shadow:0 2px 26px #02081166}
 .text h2{font-size:clamp(2rem,3.45vw,5rem);margin:.55em 0}
 .text p:not(.tag){max-width:34ch}
 .num{display:grid;place-items:center;width:43px;height:43px;border:1px solid #fff6;transform:rotate(45deg);margin:0 0 42px -24px;position:relative}
 .num:before{content:"";position:absolute;inset:4px;border:1px solid #fff3}
 .num span{transform:rotate(-45deg);font-size:14px;font-weight:300}
 .text .tag{font-size:clamp(.68rem,.8vw,1.05rem);letter-spacing:.15em}
-#people{background:linear-gradient(90deg,#041018bd,#05150b66),url(forest.webp) center / cover;gap:10svh}
-.cinematic #people{background:none}
+#people{gap:10svh}
+
 .bio{display:grid;grid-template-columns:1fr 1fr;gap:4vh 9vw;align-items:start}
 .bio .go{margin:0}
 #examples{background:var(--bg);color:var(--ink);--accent:var(--ink);display:grid;grid-template-columns:4fr 5fr;gap:5vw;align-items:start}
@@ -121,24 +120,20 @@ html:has(.home){scroll-padding-top:0}
  #examples{grid-template-columns:1fr 1.3fr}
 }
 @media(max-width:740px),(max-aspect-ratio:4/5){
- .home .top:not(.open) .bar{height:clamp(72px,12svh,98px)}
- .home .top.shade:not(.open) .bar{height:var(--bar)}
- .signature{font-size:10.1vw;gap:.32em;margin-top:12svh}
- .signature h1{letter-spacing:.2em;font-weight:280}
- .signature p{font-size:clamp(10.5px,2.85vw,16px);letter-spacing:.04em;margin-top:1em}
+ .signature{font-size:10.1vw;gap:.32em;margin-top:8svh}
+ .signature h1{letter-spacing:.2em;font-weight:330}
+ .signature p{font-size:clamp(11px,3.1vw,17px);letter-spacing:.04em;margin-top:1em}
  .signature img{width:1.25em;height:1.25em}
  .signature>div{padding-left:.35em}
- .discover{font-size:.56rem;gap:9px}
- .controls,.discover{bottom:max(4svh,22px)}
+ .discover{font-size:.64rem;gap:9px}
  .controls{gap:0}
- .controls a,.controls button{width:40px;height:40px}
- .home:not(.day,.reading) .controls{gap:6px;filter:drop-shadow(0 1px 4px #051425)}
+ .controls a,.controls button{width:42px;height:42px}
+ .home:not(.day,.reading) .controls{gap:6px}
  .home:not(.day,.reading) .controls :is(a,button){background:#06122059}
- .landscape :is(.night,.summit){left:65%}
- .night:after{background:linear-gradient(transparent 22%,#04091573 56%,#04091520)}
+
  .chapter{padding:16svh 8vw;gap:8svh}
  #language h2{margin:0 0 0 2vw;font-size:7.4vw}
- .chapter h2,#try h2,#examples h2{font-size:clamp(1.55rem,7.1vw,3.55rem);font-weight:290}
+ .chapter h2,#try h2,#examples h2{font-size:clamp(1.55rem,7.1vw,3.55rem);font-weight:350}
  .copyblock{width:95%;margin:0}
  .practice,.text{width:100%}
  #try br{display:none}
@@ -147,15 +142,15 @@ html:has(.home){scroll-padding-top:0}
  #try{padding-top:13svh;padding-bottom:23svh}
  #demo input{font-size:16px}
  #demo button{padding:12px 16px}
- .cinematic #editor,.cinematic #reference{background:linear-gradient(#06101d9e 0%,#00101b80 56%,transparent 79%)}
+
  #editor,#reference{justify-content:flex-start;padding-top:17svh;padding-bottom:24svh}
- .text h2{font-size:8.1vw}
+ .text h2{font-size:min(8.1vw,5.4svh)}
  .num{width:34px;height:34px;margin:0 0 33px 5px}
  .text p:not(.tag){font-size:.96rem}
- .landscape .ocean{background-position:73.5% 62%;inset:-5% -3% -28%}
+
  .bio{grid-template-columns:1fr;gap:24px}
  #people{gap:7vh}
- .landscape .trees{background-position:36% center}
+
  #examples{display:flex;gap:29px}
  .lessons{width:100%}
  .lessons pre{padding:16px 10px;font-size:.82rem}
@@ -168,19 +163,130 @@ html:has(.home){scroll-padding-top:0}
  .chapter{padding-block:100px}
  .signature{font-size:10svh}
 }
+@media(max-width:1024px){
+ .home{--gutter:5vw}
+ .home .bar,.home .bar nav,.home .go{font-size:.69rem}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ .home{--gutter:6vw}
+ .home .bar .go{font-size:.66rem}
+ .home .top:not(.open) .bar{height:clamp(68px,10.5svh,88px)}
+ .home .top.open nav{font-size:1rem}
+ .ascent .view:after{background:linear-gradient(transparent 26%,#020d20ad 52%,#03102273 61%,transparent 73%,#000b1c88)}
+ .sea .view:after{background:linear-gradient(#01091ccc,#030d1eb5 52%,transparent 78%,#02081788)}
+ .sea .tide{object-position:68% center}
+ .sea .ketch{width:min(153vw,66svh);inset:79% auto auto 60%}
+ #editor,#reference{background:transparent}
+ .woods img{object-position:38% center}
+ .controls{bottom:max(3svh,16px,env(safe-area-inset-bottom))}
+ .discover{bottom:max(3svh,16px,env(safe-area-inset-bottom))}
+}
+@media(max-aspect-ratio:4/5){
+ .peak img{object-position:57% 23%}
+ .lodge{height:32svh}
+ .lodge img{object-position:59% bottom}
+}
+@media(min-aspect-ratio:21/9){
+ .lodge img{object-fit:fill}
+ .peak img{object-position:74% 24%}
+}
+@media(max-width:740px) and (max-height:730px){
+ #editor,#reference{padding-block:14svh 22svh}
+ .text .num{margin-bottom:20px;height:29px;width:29px}
+ .text .go{margin-top:1.1em}
+ .text p:not(.tag){font-size:.92rem;line-height:1.45}
+ .sea .ketch{top:82%;width:57svh}
+ .sea .view:after{background:linear-gradient(#01091ccc,#030d1ec9 60%,transparent 83%,#02081788)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .home .top:not(.open) .bar{height:55px}
+ .text .num{display:none}
+ .sea .ketch{width:62svh;top:67%;left:81%}
+ #editor,#reference{padding-block:70px}
+ .text{width:60%}
+ .text h2{font-size:7.2svh}
+ .text .go{margin-top:1em}
+ .signature{font-size:10svh}
+}
+/* No filtered layers, scroll hijacking or JS interpolation. Without scroll
+   timelines the same art stays in normal chapter order. */
+@supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-paused]) .scene{view-timeline-name:--chapter}
+  html:not([data-paused]) .ascent{height:132svh}
+  html:not([data-paused]) .track{bottom:-82lvh}
+  html:not([data-paused]) .scene:not(.ascent) .track{top:-100lvh}
+  html:not([data-paused]) .scene:not(.ascent) .view{
+   animation:reveal linear both;
+   animation-timeline:--chapter;
+   animation-range:entry 19% entry 76%;
+  }
+  html:not([data-paused]) .peak{
+   top:-7%;height:107%;
+   animation:descend linear both;
+   animation-timeline:--chapter;
+   animation-range:contain 0% exit 85%;
+  }
+  html:not([data-paused]) .lodge{
+   animation:depart linear both;
+   animation-timeline:--chapter;
+   animation-range:contain 0% exit 82%;
+  }
+  html:not([data-paused]) .signature{
+   animation:lift linear both;
+   animation-timeline:--chapter;
+   animation-range:contain 0% exit 26%;
+  }
+  html:not([data-paused]) .discover{
+   animation:leave linear both;
+   animation-timeline:--chapter;
+   animation-range:contain 0% exit 1%;
+  }
+  html:not([data-paused]) .woods img{
+   height:107%;
+   animation:glide linear both;
+   animation-timeline:--chapter;
+   animation-range:entry 0% exit 100%;
+  }
+
+  html:not([data-paused]) .sea .ketch{
+   animation:crossing linear both;
+   animation-timeline:--chapter;
+   animation-range:contain 0% contain 100%;
+  }
+ }
+ @media(prefers-reduced-motion:no-preference) and (min-width:741px) and (aspect-ratio > 4/5){
+  /* A soft edge keeps the transition continuous while the text changes sides. */
+  html:not([data-paused]) .sea .view:after{background:none}
+  html:not([data-paused]) #editor{background:radial-gradient(ellipse 67% 50% at 10% 50%,#020b19ed 19%,#041121a8 55%,transparent)}
+  html:not([data-paused]) #reference{background:radial-gradient(ellipse 73% 50% at 88% 50%,#020b19e6 19%,#041121b0 55%,transparent)}
+  html:not([data-paused]) #reference .text{margin-left:auto;width:45%}
+ }
+ @media(prefers-reduced-motion:no-preference) and ((max-width:740px) or (max-aspect-ratio:4/5)){
+  html:not([data-paused]) .sea .ketch{animation-name:passage}
+ }
+}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@keyframes descend{to{transform:translateY(6.4%)}}
+@keyframes depart{to{transform:translateY(92%)}}
+@keyframes lift{from{opacity:1}40%{opacity:1}to{transform:translateY(-10svh);opacity:0}}
+@keyframes leave{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes glide{to{transform:translateY(-6.4%)}}
+@keyframes crossing{
+ from{transform:translate(-27%,-55%)}
+ to{transform:translate(calc(-27% - 46vw),calc(-55% - 14svh))}
+}
+@keyframes passage{
+ from{transform:translate(-27%,-55%)}
+ to{transform:translate(calc(-27% - 21vw),calc(-55% - 3svh))}
+}
 @media(prefers-reduced-motion:no-preference){
- html:not([data-paused]) .signature>div{animation:arrive 1.12s cubic-bezier(.21,1,.32,1) both}
- html:not([data-paused]) .signature img{animation:open 1.35s cubic-bezier(.18,.8,.36,1) both}
- html:not([data-paused]) .dusk{animation:breathe 22s ease-in-out infinite alternate;transform-origin:70% 22%}
- html:not([data-paused]) .trees:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 94% 21%,#ffd88541,transparent 64%);animation:light 6s ease-in-out infinite alternate}
- @keyframes arrive{from{opacity:.1;clip-path:inset(0 100% 0 0);transform:translateX(-.28em)}to{opacity:1;clip-path:inset(-30% -20% -30% -20%)}}
- @keyframes open{from{opacity:.2;transform:scale(.72) translateY(.075em)}}
- @keyframes breathe{to{transform:scale(1.036)}}
- @keyframes light{to{opacity:.22}}
+ html:not([data-paused]) .signature>div{animation:introduce .65s cubic-bezier(.25,.7,.14,1)}
 }
-[data-paused] .cinematic .ascent{height:100svh}
+@keyframes introduce{from{opacity:.4;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){
- .cinematic .ascent{height:100svh}
  #motion{display:none}
+ .intro{position:relative}
 }
-@media print{.landscape,.controls,.top{display:none!important}.home .chapter,.ascent,.intro{min-height:0!important;height:auto!important;padding:15pt;color:black;background:white}.signature p{color:black}}
+[data-paused] .intro{position:relative}
+@media print{.track,.controls,.top,.discover{display:none!important}.home .chapter,.ascent,.intro{min-height:0!important;height:auto!important;padding:15pt;color:black;background:white}.signature p{color:black}}
