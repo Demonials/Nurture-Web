@@ -1,6 +1,6 @@
 # Nurture
 
-> A beginner-friendly programming language and desktop IDE created by Udit Singh Dhakrey (Reyu) at Demonials.
+> A beginner-friendly programming language and desktop IDE created by Udit Singh Dhakrey (RiYuV) at Demonials.
 
 ## Website
 
